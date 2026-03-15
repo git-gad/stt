@@ -107,6 +107,15 @@ services:
       # чтобы принт выводился корректно а не в буфере
       - PYTHONUNBUFFERED=1
 
+  
+  analyzer:
+    build:
+      context: .
+      dockerfile: ./analyzer/Dockerfile
+    container_name: analyzer
+    environment:
+      - PYTHONUNBUFFERED=1
+
 volumes:
   mongo_data:
   kafka_data:

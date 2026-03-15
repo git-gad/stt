@@ -18,11 +18,9 @@ async def process_files():
     for path in Path(data_directory).rglob('*'):
         if path.is_file():
             file_id = path.name + str(path.stat().st_size)
-        
-            stt_result = await transcribe(str(path))
-            text_from_audio = stt_result['text']
-            
-            
+
+            text_from_audio = await transcribe(str(path))
+                  
             data = {
                 'id': file_id,
                 'path': str(path.resolve()),
@@ -60,3 +58,5 @@ async def process_files():
 
 if __name__ == '__main__':
     asyncio.run(process_files())
+
+

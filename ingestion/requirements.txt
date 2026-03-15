@@ -1,5 +1,3 @@
 confluent-kafka
 motor
-openai-whisper
-torch
-ffmpeg
+vosk
